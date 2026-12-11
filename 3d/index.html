@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0c1b24">
-<title>终局之岛 · 3D · 3.9.11</title>
+<title>终局之岛 · 3D · 3.9.12</title>
 <style>
 :root{
   --ink:#0c1b24;--ink2:#132a36;--ink3:#1d3b4a;--paper:#eef2ec;--muted:#8fa5a6;--signal:#ffc93c;--storm:#957bff;--danger:#ff5446;--ok:#6fdc8c;
@@ -783,7 +783,7 @@ body.touch #tip[data-kind="quality"] {top:calc(var(--sa-t, 0px) + 8px);bottom:au
 <div id="menu">
   <canvas id="menuMap"></canvas>
   <div class="mpanel">
-    <h1 class="title"><small>LAST ISLE · 3.9.11</small>终局之岛</h1>
+    <h1 class="title"><small>LAST ISLE · 3.9.12</small>终局之岛</h1>
     <p class="tagline" id="tagline">五十人空降一座孤岛。毒圈收紧，物资有限，只有一个人能离开。</p>
     <div class="islandinfo" id="islandinfo">正在生成岛屿…</div>
     <div id="modePicker" class="mode-picker"><button data-mode="br">大逃杀</button><button data-mode="battlefield">战场行动</button><button data-mode="tdm">团队竞技</button><button data-mode="infection">生化模式</button></div>
@@ -804,7 +804,7 @@ body.touch #tip[data-kind="quality"] {top:calc(var(--sa-t, 0px) + 8px);bottom:au
       <button id="btnHelp">操作说明</button>
       <button id="btnCareer">生涯战绩</button>
     </div>
-    <p class="mfoot">玩法重制版 3.9.11 · 战地规则 · 完全离线 · 收藏、键位和布局保存在本机浏览器。</p>
+    <p class="mfoot">玩法重制版 3.9.12 · 战地规则 · 完全离线 · 收藏、键位和布局保存在本机浏览器。</p>
   </div>
 </div>
 
@@ -950,7 +950,7 @@ body.touch #tip[data-kind="quality"] {top:calc(var(--sa-t, 0px) + 8px);bottom:au
 <div id="fps" class="hidden"></div>
 
 <div id="loadoutPanel" class="modal hidden"><div class="sheet">
-<header class="armory-head"><div><span class="armory-kicker">FIELD ARMORY / 3.9.11</span><h2>个人仓库</h2><p>全枪械预览 · 三套保存背包 · 实际游戏参数</p></div><button data-close type="button" aria-label="关闭个人仓库">完成</button></header>
+<header class="armory-head"><div><span class="armory-kicker">FIELD ARMORY / 3.9.12</span><h2>个人仓库</h2><p>全枪械预览 · 三套保存背包 · 实际游戏参数</p></div><button data-close type="button" aria-label="关闭个人仓库">完成</button></header>
 <div class="armory-layout">
 <aside class="armory-loadout" aria-label="保存的背包">
 <h3 class="armory-section-title">我的配装 <small>保存在此设备</small></h3>
@@ -7053,9 +7053,10 @@ async function generateWorld(seed, progress, inputConfig, bioAttempt=0) {
     const t = (k - L.n / 2) * L.gap;
     lineTrees.push([L.x + Math.cos(L.a) * t + rr(-9, 9), L.y + Math.sin(L.a) * t + rr(-9, 9)]);
   }
-  for (let i = 0; i < 26000 * scenery + lineTrees.length && w.trees.length < (royale3d ? 1300 : 1700) * scenery * theme.tree; i++) {
-    const fromLine = i >= 26000 * scenery;
-    const [x, y] = fromLine ? lineTrees[i - Math.floor(26000 * scenery)] : [rr(200, WS - 200), rr(200, WS - 200)];
+  const lineBase = Math.floor(26000 * scenery);
+  for (let i = 0; i < lineBase + lineTrees.length && w.trees.length < (royale3d ? 1300 : 1700) * scenery * theme.tree; i++) {
+    const fromLine = i >= lineBase;
+    const [x, y] = fromLine ? lineTrees[i - lineBase] : [rr(200, WS - 200), rr(200, WS - 200)];
     const h = hAt(x, y); if (h < T_SAND + 0.02) continue;
     const f = fAt(x, y);
     const p = royale3d ? smooth(0.05, 0.3, f) * 0.97 + 0.003 : smooth(-0.05, 0.42, f) * 0.95 + 0.025;
@@ -7075,9 +7076,10 @@ async function generateWorld(seed, progress, inputConfig, bioAttempt=0) {
     const a = ridge.pts[k - 1], b = ridge.pts[k];
     for (let t = 0; t < 1; t += .34) if (R() < .78) ridgeRocks.push([lerp(a.x, b.x, t) + rr(-40, 40), lerp(a.y, b.y, t) + rr(-40, 40)]);
   }
-  for (let i = 0; i < 4000 * scenery + ridgeRocks.length && w.rocks.length < (royale3d ? 130 + ridgeRocks.length : 300) * scenery * theme.rock; i++) {
-    const fromRidge = i >= 4000 * scenery;
-    const [x, y] = fromRidge ? ridgeRocks[i - Math.floor(4000 * scenery)] : [rr(200, WS - 200), rr(200, WS - 200)];
+  const ridgeBase = Math.floor(4000 * scenery);
+  for (let i = 0; i < ridgeBase + ridgeRocks.length && w.rocks.length < (royale3d ? 130 + ridgeRocks.length : 300) * scenery * theme.rock; i++) {
+    const fromRidge = i >= ridgeBase;
+    const [x, y] = fromRidge ? ridgeRocks[i - ridgeBase] : [rr(200, WS - 200), rr(200, WS - 200)];
     const h = hAt(x, y); if (h < T_SHORE + 0.005) continue;
     if (royale3d && !fromRidge && (R() < .45 || poiCore(x, y, 1))) continue;
     if (royale3d && roadDist(x, y) < 80) continue;
